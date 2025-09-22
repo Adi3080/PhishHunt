@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PhishHunt — Result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='result.css') }}">
+</head>
+<body>
+  <header class="hero small">
+    <div class="container">
+      <h1>PhishHunt</h1>
+      <p class="subtitle">Analysis results</p>
+    </div>
+  </header>
+
+  <main class="container content">
+    <div class="grid">
+      <div class="card">
+        <h3>URL</h3>
+        <p class="small-muted">{{ url }}</p>
+
+        <h3>Verdict</h3>
+        {% if result.final_result == 'Phishing' %}
+          <div class="verdict" style="background:rgba(255,98,98,0.12); color:#ff6b6b">PHISHING</div>
+        {% elif result.final_result == 'Legitimate' %}
+          <div class="verdict" style="background:rgba(50,205,120,0.12); color:#9ef2b6">LEGITIMATE</div>
+        {% else %}
+          <div class="verdict" style="background:rgba(255,255,255,0.03); color:#cfeef0">SUSPICIOUS</div>
+        {% endif %}
+
+        <hr/>
+        <h4>ML prediction</h4>
+        <p>{{ result.ml_label }} — Confidence: {{ result.ml_confidence }}%</p>
+
+        <div class="gauge" id="gauge" data-value="{{ result.ml_confidence }}"></div>
+
+        <h4>Per-model probabilities</h4>
+        <table class="probs">
+          <thead>
+            <tr><th>Model</th><th>Prediction</th><th>Confidence</th></tr>
+          </thead>
+          <tbody>
+            {% for name, info in result.per_model.items() %}
+              <tr>
+                <td>{{ name }}</td>
+                <td>{% if info.label==1 %}Phishing{% elif info.label==0 %}Legitimate{% else %}—{% endif %}</td>
+                <td>{{ info.prob if info.prob is not none else '—' }}{% if info.prob is not none %}%{% endif %}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Why this verdict?</h3>
+        <h4>Rule-based reasons</h4>
+        <ul>
+          {% for r in result.rule_reasons %}
+            <li>{{ r }}</li>
+          {% endfor %}
+        </ul>
+
+        <h4>Awareness tips</h4>
+        <ul>
+          {% for t in result.awareness_tips %}
+            <li>{{ t }}</li>
+          {% endfor %}
+        </ul>
+
+        {% if result.google_flag %}
+          <p class="small-muted">Google Safe Browsing flagged this URL.</p>
+        {% endif %}
+        {% if result.phishtank_flag %}
+          <p class="small-muted">PhishTank has this URL in its database.</p>
+        {% endif %}
+
+        <a href="{{ url_for('home') }}" class="btn-secondary">Check another URL</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function(){
+      const el = document.getElementById('gauge');
+      if(!el) return;
+      const v = parseFloat(el.dataset.value) || 0;
+      const size = 140;
+      const stroke = 14;
+      const r = (size - stroke)/2;
+      const cx = size/2, cy = size/2;
+      const angle = Math.min(100, Math.max(0, v))/100 * 180;
+      const rad = angle * Math.PI / 180;
+      const svg = `<svg width="${size}" height="${size/2}">
+        <defs><linearGradient id="g1"><stop offset="0%" stop-color="#7bd389"/><stop offset="100%" stop-color="#42d9a7"/></linearGradient></defs>
+        <g transform="translate(${cx},${cy}) rotate(180)">
+          <path d="M ${-r} 0 A ${r} ${r} 0 0 1 ${r} 0" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="${stroke}" stroke-linecap="round"/>
+          <path d="M ${-r} 0 A ${r} ${r} 0 0 1 ${-r + 2*r*Math.cos(rad)} ${ - 2*r*Math.sin(rad)}" fill="none" stroke="url(#g1)" stroke-width="${stroke}" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div style="text-align:center;margin-top:6px"><strong style="font-size:1.2rem">${v}%</strong><div class="small-muted">ML confidence</div></div>`;
+      el.innerHTML = svg;
+    })();
+  </script>
+</body>
+</html>

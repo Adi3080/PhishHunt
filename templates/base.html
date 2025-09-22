@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PhishShield — Email & Link Analyzer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>PhishShield</h1>
+    <p class="subtitle">Advanced rule-based phishing checks with clear explanations</p>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    <small>Educational use only. Don’t analyze content you don’t have rights to.</small>
+  </footer>
+</body>
+</html>

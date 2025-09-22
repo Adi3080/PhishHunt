@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PhishHunt - Smart Phishing Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>🔒 PhishHunt</h1>
+    <p>Detect phishing links instantly with Machine Learning + Real-Time API checks</p>
+
+    <form action="/check_url" method="post">
+      <input type="text" name="url" placeholder="Enter a URL to check..." required>
+      <input type="submit" value="Check">
+    </form>
+
+    <h2>Try Some Examples</h2>
+    <div class="example-links">
+      <button type="button" onclick="fillInput('http://paypal.com.security-login.tk')">
+        🚨 paypal.com.security-login.tk
+      </button>
+      <button type="button" onclick="fillInput('http://update-paypal.cf')">
+        🚨 update-paypal.cf
+      </button>
+      <button type="button" onclick="fillInput('http://facebook-login.tk/verify')">
+        🚨 facebook-login.tk/verify
+      </button>
+      <!-- Legitimate examples -->
+      <button type="button" onclick="fillInput('https://www.google.com')">
+        ✅ google.com
+      </button>
+      <button type="button" onclick="fillInput('https://github.com')">
+        ✅ github.com
+      </button>
+      <button type="button" onclick="fillInput('https://www.wikipedia.org')">
+        ✅ wikipedia.org
+      </button>
+    </div>
+
+    <!-- Bulk Upload -->
+    <div class="upload">
+      <p>📂 Upload a CSV file of URLs for bulk checking (coming soon)</p>
+      <input type="file" accept=".csv">
+    </div>
+  </div>
+
+  <footer>
+    © 2025 PhishHunt | Cybersecurity Awareness Project
+  </footer>
+
+  <script>
+    function fillInput(url) {
+      document.querySelector('input[name="url"]').value = url;
+    }
+  </script>
+</body>
+</html>

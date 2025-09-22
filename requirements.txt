@@ -1,0 +1,10 @@
+Flask==3.0.0
+joblib==1.3.2
+scikit-learn==1.3.2
+pandas==2.2.2
+numpy==1.26.4
+requests==2.31.0
+tldextract==5.1.2
+mysql-connector-python==9.0.0
+tldextract
+python-magic
